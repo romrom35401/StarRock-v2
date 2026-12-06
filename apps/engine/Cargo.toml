@@ -1,0 +1,43 @@
+[package]
+name = "starrock-engine"
+description = "Command-line front end: inspect, census, convert, run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+starrock-core.workspace = true
+starrock-pe.workspace = true
+starrock-loader.workspace = true
+starrock-hle.workspace = true
+starrock-shader = { workspace = true, features = ["host"] }
+starrock-game.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+starrock-tracy.workspace = true
+tracing.workspace = true
+
+[features]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "starrock-core/diagnostics",
+    "starrock-hle/diagnostics",
+    "starrock-loader/diagnostics",
+    "starrock-shader/diagnostics",
+]
+# A Tracy profiler client (`starrock-tracy`): zones, frame marks, plots and
+# thread names for `tracy-profiler` or `tracy-capture` to read. Off in the
+# release and diag builds.
+tracy = ["starrock-tracy/tracy"]
+# NVIDIA's Aftermath on Windows (`starrock-gpu` `aftermath.rs`, `STARROCK_AFTERMATH`): built only
+# when asked for (`--features aftermath`).
+aftermath = ["starrock-hle/aftermath"]
+
+[lints]
+workspace = true

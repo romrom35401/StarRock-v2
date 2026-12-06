@@ -1,0 +1,45 @@
+StarRock for Windows x64
+
+Below 32 GB of installed system RAM, StarRock is unlikely to run reliably,
+even with Memory Saver. This build has not been tested on a 32 GB PC.
+We recommend 48 GB or more. For 1440p with ray tracing,
+64 GB gives Windows and other apps more room. Memory Saver turns on
+automatically with 32 GB or less. Toggle it beside Launch or restore Auto in
+Settings > Display.
+
+Extract the entire ZIP into one folder and open StarRock.exe.
+In the launcher, select your own game folder. The required replacement shaders
+are included in bin/shader-replace and the launcher finds them automatically.
+If you see Choose Shaders after extracting, extract the complete Windows ZIP again.
+
+If Windows reports a missing VCRUNTIME140.dll or MSVCP140.dll, install
+Microsoft's Visual C++ x64 Redistributable from https://aka.ms/vc14/vc_redist.x64.exe.
+
+Driving controls: W accelerates, S brakes or reverses, and A/D steer.
+Hold right-click to aim and left-click to fire while driving.
+
+Choose your graphics settings before you press Launch. In Settings > Display,
+enable Fullscreen to fill your monitor. During play use F1 > Display > Fullscreen
+or press Alt+Enter. The starting preset is
+1440p output, DLSS Balanced, ray tracing on and frame generation off.
+The stutter fix applies automatically. The first launch takes longer than on
+forks that prepare fewer shaders up front. Let the bar finish. Later launches
+reuse that work. Changing ray tracing can trigger another preparation pass.
+Returning to a previously prepared setup normally reuses its valid cache.
+
+If you want extra tuning for your own GPU, close the game after playing once
+and use the optional pipeline scan inside StarRock.exe. Its measurements
+apply on your next launch.
+
+The Windows ZIP includes NVIDIA DLSS upscaling, frame generation and Reflex.
+On a supported NVIDIA GPU, choose a multiplier in Settings > Frames.
+NVIDIA's terms are included in licenses/NVIDIA-Streamline.
+See Optional files in README.md for other graphics and controller runtimes.
+
+For multi-frame generation, open Settings > Frames and enable MFG Unlocker.
+Select DLSS as the frame generator and choose a multiplier. Restart the game
+to load the plug-in. Available multipliers depend on your card and driver.
+
+StarRock is GPL-3.0-or-later. See LICENSE and the matching source ZIP.
+Using the included Microsoft D3D12 runtime means accepting the Microsoft terms
+in licenses/Microsoft.Direct3D.D3D12/LICENSE.txt.
